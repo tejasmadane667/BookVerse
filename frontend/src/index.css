@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: "Inter", system-ui, sans-serif;
+  --primary: #37090B;
+  --secondary: #F2F2D8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: #1a0405; /* Darker version of #37090B */
+  color: #F2F2D8;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(55, 9, 11, 0.4) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(242, 242, 216, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(55, 9, 11, 0.2) 0%, transparent 50%);
+  filter: blur(80px);
+}
+
+/* Galaxy Particles Background */
+.galaxy-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background-image: 
+    radial-gradient(1px 1px at 10% 10%, #F2F2D8, transparent),
+    radial-gradient(1px 1px at 20% 50%, #F2F2D8, transparent),
+    radial-gradient(2px 2px at 40% 80%, #F2F2D8, transparent),
+    radial-gradient(1px 1px at 60% 20%, #F2F2D8, transparent),
+    radial-gradient(2px 2px at 80% 40%, #F2F2D8, transparent),
+    radial-gradient(1px 1px at 90% 90%, #F2F2D8, transparent);
+  background-size: 550px 550px;
+  opacity: 0.2;
+  animation: cosmic-drift 60s linear infinite;
+}
+
+@keyframes cosmic-drift {
+  from { background-position: 0 0; }
+  to { background-position: 550px 1100px; }
+}
+
+@layer components {
+  .cosmic-card {
+    @apply relative overflow-hidden rounded-[40px] border border-[#F2F2D8]/5 bg-[#37090B]/30 backdrop-blur-2xl shadow-[0_0_30px_rgba(55,9,11,0.2)];
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .cosmic-card:hover {
+    @apply border-[#F2F2D8]/20 shadow-[0_0_50px_rgba(55,9,11,0.4)] -translate-y-2;
+  }
+
+  .neon-glow-primary {
+    text-shadow: 0 0 10px rgba(55, 9, 11, 0.8), 0 0 20px rgba(55, 9, 11, 0.5);
+  }
+
+  .neon-glow-secondary {
+    text-shadow: 0 0 10px rgba(242, 242, 216, 0.5), 0 0 20px rgba(242, 242, 216, 0.3);
+  }
+
+  .btn-cosmic {
+    @apply relative flex items-center justify-center rounded-2xl px-8 py-4 font-black uppercase tracking-widest text-[#F2F2D8] overflow-hidden transition-all duration-500;
+    background: linear-gradient(45deg, #37090B, #5a1215, #37090B);
+    background-size: 200% 200%;
+    box-shadow: 0 0 20px rgba(55, 9, 11, 0.4);
+    border: 1px solid rgba(242, 242, 216, 0.1);
+  }
+
+  .btn-cosmic:hover {
+    @apply shadow-[0_0_40px_rgba(55,9,11,0.6)] -translate-y-1;
+    background-position: 100% 100%;
+    border-color: rgba(242, 242, 216, 0.3);
+  }
+
+  .btn-primary {
+    @apply flex items-center justify-center rounded-2xl bg-[#37090B] px-6 py-3 font-black uppercase tracking-widest text-[#F2F2D8] shadow-xl shadow-[#37090B]/20 transition-all hover:-translate-y-0.5 hover:bg-[#5a1215] hover:shadow-2xl active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed border border-[#F2F2D8]/10;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center rounded-2xl bg-[#F2F2D8]/5 px-6 py-3 font-black uppercase tracking-widest text-[#F2F2D8] border border-[#F2F2D8]/10 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#F2F2D8]/10 hover:shadow-md active:translate-y-0 disabled:opacity-50 backdrop-blur-md;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-[#F2F2D8]/10 bg-[#37090B]/20 px-5 py-4 text-sm font-bold text-[#F2F2D8] transition-all placeholder:text-[#F2F2D8]/30 focus:bg-[#37090B]/40 focus:ring-4 focus:ring-[#F2F2D8]/5 outline-none backdrop-blur-md;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#F2F2D8] to-[#d1d1b4] bg-clip-text text-transparent;
+  }
+
+  .book-3d-container {
+    perspective: 1000px;
+  }
+
+  .book-3d {
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .book-3d-container:hover .book-3d {
+    transform: rotateY(180deg) rotateZ(5deg);
+  }
+
+  .floating-particle {
+    @apply absolute rounded-full bg-[#F2F2D8] opacity-20 pointer-events-none;
+    animation: float-particle var(--duration) linear infinite;
+    top: var(--top);
+    left: var(--left);
+    width: var(--size);
+    height: var(--size);
+  }
+
+  @keyframes float-particle {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    50% { opacity: 0.5; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.3; }
+  }
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 242, 216, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

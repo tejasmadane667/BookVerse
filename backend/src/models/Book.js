@@ -1,0 +1,1 @@
+import mongoose from'mongoose';const bookSchema=new mongoose.Schema({title:String,author:String,category:String,price:Number,rating:Number,img:String,description:String,stock:{type:Number,default:20}},{timestamps:true});export default mongoose.model('Book',bookSchema);

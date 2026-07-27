@@ -1,0 +1,1 @@
+import express from'express';import{createOrder,myOrders,allOrders}from'../controllers/orderController.js';import{protect,admin}from'../middleware/auth.js';const r=express.Router();r.post('/',protect,createOrder);r.get('/my',protect,myOrders);r.get('/',protect,admin,allOrders);export default r;

@@ -1,0 +1,1 @@
+import mongoose from'mongoose';const orderSchema=new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User'},items:Array,total:Number,address:Object,paymentStatus:{type:String,default:'Paid'},orderStatus:{type:String,default:'Processing'}},{timestamps:true});export default mongoose.model('Order',orderSchema);
